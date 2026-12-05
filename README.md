@@ -17,8 +17,7 @@ This package is an adaptation of the abandoned [WemX SSO](https://github.com/Wem
 Run these commands in the root of your Pterodactyl Panel:
 
 ```bash
-composer config repositories.pterodactyl-sso vcs https://github.com/BuiltByOtte/Pterodactyl-SSO
-composer require builtbyotte/pterodactyl-sso:^1.1
+composer require builtbyotte/pterodactyl-sso
 ```
 
 ## Configuration
