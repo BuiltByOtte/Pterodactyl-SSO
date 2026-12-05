@@ -39,11 +39,13 @@ class SsoController
      */
     public function webhook(Request $request)
     {
-        if(!config('sso.secret')) {
+        $secret = config('sso.sso_secret');
+
+        if(!$secret) {
             return response(['success' => false, 'message' => 'Please configure a SSO Secret'], 403);
         }
 
-        if($request->input('sso_secret') !== config('sso.secret')) {
+        if(!is_string($request->input('sso_secret')) || !hash_equals($secret, $request->input('sso_secret'))) {
             return response(['success' => false, 'message' => 'Please provide valid credentials'], 403);
         }
 
@@ -67,8 +69,8 @@ class SsoController
      */
     protected function generateToken($user_id)
     {
-        $token = Str::random(config('sso.token.length', 48));
-        Cache::add($token, $user_id, config('sso.token.lifetime', 60));
+        $token = Str::random(config('sso.token_length', 48));
+        Cache::add($token, $user_id, config('sso.token_lifetime', 60));
         return $token;
     }
 
